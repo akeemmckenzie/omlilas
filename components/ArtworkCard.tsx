@@ -56,7 +56,7 @@ export default function ArtworkCard({
       transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
     >
       <Link href={href} className="group block">
-        <div className="relative bg-cream-light rounded-sm gallery-shadow sunlight-effect transition-shadow duration-500 p-4 sm:p-6">
+        <div className="relative bg-cream-light rounded-sm gallery-shadow transition-shadow duration-500 p-4 sm:p-6">
           {/* Artwork image area */}
           <div
             className={`relative overflow-hidden ${
@@ -92,31 +92,6 @@ export default function ArtworkCard({
                 />
               )}
             </motion.div>
-
-            {/* Hover overlay */}
-            <div className="absolute inset-0 bg-charcoal/0 group-hover:bg-charcoal/40 transition-all duration-300 flex items-end justify-center opacity-0 group-hover:opacity-100">
-              <div className="p-4 text-center w-full">
-                <p className="text-cream text-sm font-serif tracking-wide">
-                  {artwork.title}
-                </p>
-                <p className="text-cream/80 text-xs mt-1">
-                  {soldOut ? (
-                    typeof price === "number" ? (
-                      <>
-                        {formatPrice(price)}{" "}
-                        <em className="italic">{soldLabel}</em>
-                      </>
-                    ) : (
-                      <em className="italic">{soldLabel}</em>
-                    )
-                  ) : typeof price === "number" ? (
-                    formatPrice(price)
-                  ) : (
-                    ""
-                  )}
-                </p>
-              </div>
-            </div>
           </div>
 
           {/* Card info below image — uniform: title + price (or Sold) */}
