@@ -50,30 +50,6 @@ html {
     0 24px 48px -10px rgba(139, 115, 85, 0.08);
 }
 
-/* Sunlight blind effect on artwork cards */
-.sunlight-effect::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    180deg,
-    transparent,
-    transparent 28px,
-    rgba(255, 248, 235, 0.03) 28px,
-    rgba(255, 248, 235, 0.03) 30px
-  );
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.sunlight-effect:hover::after {
-  opacity: 1;
-}
-
 /* Navigation underline animation */
 .nav-link {
   position: relative;
