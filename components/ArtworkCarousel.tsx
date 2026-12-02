@@ -68,7 +68,7 @@ export default function ArtworkCarousel({
 
       <div
         ref={trackRef}
-        className="flex gap-6 overflow-x-auto pb-4 snap-x snap-mandatory carousel-scroll"
+        className="flex gap-6 overflow-x-auto overflow-y-hidden pb-4 snap-x snap-mandatory carousel-scroll"
         style={{ scrollPaddingLeft: "0px" }}
       >
         {artworks.map((artwork, i) => (
@@ -82,6 +82,7 @@ export default function ArtworkCarousel({
               index={i}
               uniform
               variant={variant}
+              animateIn={false}
             />
           </div>
         ))}

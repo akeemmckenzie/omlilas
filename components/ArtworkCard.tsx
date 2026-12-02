@@ -19,6 +19,12 @@ interface ArtworkCardProps {
   uniform?: boolean;
   /** Which variant this card represents. Drives price, sold state, and the link. */
   variant?: ArtworkVariant;
+  /**
+   * Fade and slide the card in when it scrolls into view. Turn off inside
+   * horizontal carousels: cards waiting offscreen sat 30px low, which made the
+   * row scroll vertically on phones and the prints jump as you swiped.
+   */
+  animateIn?: boolean;
 }
 
 export default function ArtworkCard({
@@ -26,6 +32,7 @@ export default function ArtworkCard({
   index = 0,
   uniform = false,
   variant,
+  animateIn = true,
 }: ArtworkCardProps) {
   const hasImage = artwork.images && artwork.images.length > 0;
   const slug =
@@ -50,8 +57,8 @@ export default function ArtworkCard({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={animateIn ? { opacity: 0, y: 30 } : false}
+      whileInView={animateIn ? { opacity: 1, y: 0 } : undefined}
       viewport={{ once: true, margin: "-50px" }}
       transition={{ duration: 0.6, delay: index * 0.1, ease: "easeOut" }}
     >
