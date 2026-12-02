@@ -173,12 +173,20 @@ export default function ArtworkDetailView({
               </button>
 
               {imageCount > 1 && (
-                <div className="flex gap-3 flex-wrap">
+                // At most 4 per row, all the same size. With flex-1 + wrap, a 5th
+                // or 6th image wrapped onto its own row and stretched to full
+                // width, showing as a large, faded, blurry thumbnail on phones.
+                <div
+                  className="grid gap-3"
+                  style={{
+                    gridTemplateColumns: `repeat(${Math.min(imageCount, 4)}, minmax(0, 1fr))`,
+                  }}
+                >
                   {images.map((img, i) => (
                     <button
                       key={i}
                       onClick={() => setSelectedImage(i)}
-                      className={`flex-1 min-w-[60px] transition-all duration-200 ${
+                      className={`transition-all duration-200 ${
                         selectedImage === i
                           ? "ring-2 ring-accent ring-offset-2 ring-offset-cream"
                           : "opacity-60 hover:opacity-100"
