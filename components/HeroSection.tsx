@@ -42,7 +42,7 @@ export default function HeroSection({ settings }: HeroSectionProps) {
       <div className="absolute inset-0 bg-gradient-to-l from-charcoal/50 via-charcoal/15 to-transparent" />
 
       {/* Content */}
-      <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex items-center justify-end">
+      <div className="relative z-10 h-full max-w-7xl mx-auto px-6 pb-16 md:pb-24 flex items-end justify-end">
         <motion.div
           initial={{ opacity: 0, x: 40 }}
           animate={{ opacity: 1, x: 0 }}
